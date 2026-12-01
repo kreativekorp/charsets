@@ -656,6 +656,10 @@ x-mousedesk-nl	Apple II|MouseGraphics (MGTK) Dutch
 x-mousedesk-pt	Apple II|MouseGraphics (MGTK) Portuguese
 x-mousedesk-qmk	Apple II|MouseGraphics (MGTK) Mikiana
 x-mousedesk-sv	Apple II|MouseGraphics (MGTK) Swedish
+x-ms-webdings	Microsoft|Webdings
+x-ms-wingdings	Microsoft|Wingdings
+x-ms-wingdings-2	Microsoft|Wingdings 2
+x-ms-wingdings-3	Microsoft|Wingdings 3
 x-msx	MSX|MSX International
 x-msx-video	MSX|MSX International (Video)
 x-msx-ar	MSX|MSX Arabic
