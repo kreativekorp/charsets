@@ -1,5 +1,5 @@
 # Name: Apple IIc/IIgs alternate video character set, Spanish display language option, logos replaced with triangles as on VTech Laser 128
-# Date: 2026-11-28
+# Date: 2026-11-30
 # Auth: Rebecca Bettencourt
 
 0x00	U+00A7	# SECTION SIGN

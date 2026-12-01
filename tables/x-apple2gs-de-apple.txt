@@ -1,5 +1,5 @@
 # Name: Apple IIc/IIgs alternate video character set, German display language option, logos in Apple Private Use Area
-# Date: 2026-11-28
+# Date: 2026-11-30
 # Auth: Rebecca Bettencourt
 
 0x00	U+00A7	# SECTION SIGN

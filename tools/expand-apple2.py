@@ -326,8 +326,8 @@ def write_primary(file, lang):
 		f.write('\n' + ''.join(sorted(decoder_lines, key=hex_sort_key)))
 		f.write('\n' + ''.join(sorted(encoder_lines, key=hex_sort_key)))
 
-def write_primaries(dir):
-	for lang in LANGUAGE_VARIANTS:
+def write_primaries(dir, langs=LANGUAGE_VARIANTS):
+	for lang in langs:
 		write_primary(os.path.join(dir, 'x-apple2-%s.txt' % lang), lang)
 	write1(os.path.join(dir, 'x-apple2.txt'), './x-apple2-us.txt')
 
@@ -373,21 +373,21 @@ def write_alternate(file, lang, model, logo):
 		f.write('\n' + ''.join(sorted(decoder_lines, key=hex_sort_key)))
 		f.write('\n' + ''.join(sorted(encoder_lines, key=hex_sort_key)))
 
-def write_alternates(dir):
-	for model in MODEL_VARIANTS:
-		for lang in LANGUAGE_VARIANTS:
-			for logo in LOGO_VARIANTS:
+def write_alternates(dir, langs=LANGUAGE_VARIANTS, models=MODEL_VARIANTS, logos=LOGO_VARIANTS):
+	for model in models:
+		for lang in langs:
+			for logo in logos:
 				write_alternate(os.path.join(dir, 'x-%s-%s-%s.txt' % (model, lang, logo)), lang, model, logo)
 			write1(os.path.join(dir, 'x-%s-%s.txt' % (model, lang)), './x-%s-%s-apple.txt' % (model, lang))
-		for logo in LOGO_VARIANTS:
+		for logo in logos:
 			write1(os.path.join(dir, 'x-%s-%s.txt' % (model, logo)), './x-%s-us-%s.txt' % (model, logo))
 		write1(os.path.join(dir, 'x-%s.txt' % model), './x-%s-us-apple.txt' % model)
 		for alias in MODEL_VARIANTS[model]['model-alias']:
-			for lang in LANGUAGE_VARIANTS:
-				for logo in LOGO_VARIANTS:
+			for lang in langs:
+				for logo in logos:
 					write1(os.path.join(dir, 'x-%s-%s-%s.txt' % (alias, lang, logo)), './x-%s-%s-%s.txt' % (model, lang, logo))
 				write1(os.path.join(dir, 'x-%s-%s.txt' % (alias, lang)), './x-%s-%s.txt' % (model, lang))
-			for logo in LOGO_VARIANTS:
+			for logo in logos:
 				write1(os.path.join(dir, 'x-%s-%s.txt' % (alias, logo)), './x-%s-%s.txt' % (model, logo))
 			write1(os.path.join(dir, 'x-%s.txt' % alias), './x-%s.txt' % model)
 
@@ -395,7 +395,7 @@ def main():
 	tools = os.path.dirname(os.path.realpath(__file__))
 	dir = os.path.join(tools, '..', 'tables')
 	write_primaries(dir)
-	write_alternates(dir)
+	write_alternates(dir, logos=['laser','linux','apple'])
 
 if __name__ == '__main__':
 	main()

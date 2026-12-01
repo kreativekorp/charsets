@@ -1,5 +1,5 @@
 # Name: Apple II primary video character set, U.S.A. display language option
-# Date: 2026-11-28
+# Date: 2026-11-30
 # Auth: Rebecca Bettencourt
 
 0x00	U+0040	# COMMERCIAL AT
